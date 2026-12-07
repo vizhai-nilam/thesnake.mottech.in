@@ -36,6 +36,7 @@
   #privacy { margin-top: 3em; padding-top: 1.2em; border-top: 2px solid var(--off); scroll-margin-top: 12px; }
   .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:16px; margin-top:14px; }
   .shot { text-align:center; font-size:.85em; }
+  .demo { display:block; width:100%; max-width:300px; height:auto; margin:14px auto 0; border-radius:18px; border:2px solid var(--off); background:#111; }
   .shot { margin:0; }
   .shot img { width:100%; max-width:230px; height:auto; display:block; margin:0 auto 6px; border-radius:18px; border:2px solid var(--off); background:#111; }
   .policy { background:var(--card); border:2px solid var(--off); border-radius:12px; padding:6px 22px 18px; margin-top:12px; }
@@ -63,6 +64,12 @@
       <a class="btn alt" href="#privacy">Privacy policy</a>
     </div>
 
+    <h2>Watch it play</h2>
+    <video class="demo" controls playsinline preload="none" poster="images/gameplay-poster.jpg" width="720" height="1468">
+      <source src="videos/the-snake-gameplay.mp4" type="video/mp4">
+      <a href="videos/the-snake-gameplay.mp4">Download the gameplay video</a>
+    </video>
+
     <h2>About the game</h2>
     <p>The Snake keeps the simple rule you know: eat, grow, and don't hit the
     blocks or yourself. Then it adds new ways to play.</p>
@@ -70,11 +77,12 @@
     <h2>Features</h2>
     <div class="grid">
       <div class="card"><b>Classic</b>Easy, Medium and Fast, with or without pop-up blocks.</div>
-      <div class="card"><b>30 challenge levels</b>Walls, pop-up blocks and time limits. The first asks for 50 fruit.</div>
+      <div class="card"><b>30 challenge levels</b>Walls, pop-up blocks and time limits. The first asks for 75 fruit.</div>
       <div class="card"><b>Daily challenge</b>A new level every day. Build up your streak.</div>
-      <div class="card"><b>Skins and themes</b>7 snake skins and 6 colour themes. Some are free; unlock others with gems or videos.</div>
+      <div class="card"><b>Skins and themes</b>8 snake skins and 6 colour themes. Some are free; unlock others with gems or videos.</div>
       <div class="card"><b>Bonus food</b>Special food opens a passage through the side walls.</div>
       <div class="card"><b>Your controls</b>Swipe, or use a thumb stick. Vibration feedback included.</div>
+      <div class="card"><b>Sound and seasons</b>Sound effects, holiday music and weather that changes with the time of year. Sound can be switched off.</div>
       <div class="card"><b>Pick up and play</b>No account, no sign-up. Pause and resume any time.</div>
       <div class="card"><b>Free to play</b>Ads support the game. Gems are earned by playing and are never sold.</div>
     </div>
@@ -90,7 +98,7 @@
 
   <section id="privacy">
     <h2>Privacy policy</h2>
-    <p><em>Last updated: November 2026 (app version 2.3)</em></p>
+    <p><em>Last updated: December 2026 (app version 2.4)</em></p>
     <div class="policy">
 <p>The Snake is a free, single-player game. This policy explains what data
 is (and isn't) collected when you install and play it.</p>
@@ -131,6 +139,11 @@ apply (such as the EEA, UK and Switzerland) and on elsewhere. You can turn
 them on or off at any time in the app under Settings &rarr; Privacy. Google
 processes this data as described in
 <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+
+<h3>Sound</h3>
+<p>The game's sound effects and holiday music are generated on your phone. The
+app does not use the microphone, records nothing and sends nothing about sound.
+You can switch effects and music off under Settings &rarr; Sound.</p>
 
 <h3>What we don't collect</h3>
 <p>We never ask for your name, email, contacts, photos or precise location,
