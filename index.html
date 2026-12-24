@@ -3,118 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Snake — Retro snake game for Android</title>
-<meta name="description" content="The Snake is a retro-style Snake game for Android with 30 challenge levels, a daily challenge and no account needed. Free on Google Play.">
+<title>The Snake: Classic Arcade — the 3D snake game for Android</title>
+<meta name="description" content="The classic snake game, reborn in 3D: three ways to play, 75 levels, a new Daily Challenge every day and 19 colour themes. Free on Google Play.">
+<meta name="theme-color" content="#bfe9d4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Snake: Classic Arcade — now in 3D">
+<meta property="og:description" content="The classic snake game, reborn in 3D. Free on Google Play.">
+<meta property="og:url" content="https://thesnake.mottech.in/">
+<meta property="og:image" content="https://thesnake.mottech.in/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <style>
-  :root, [data-theme="green"] { --bg:#c7d6b0; --ink:#26331e; --off:#94a47c; --card:#d7e3c3; }
-  [data-theme="white"] { --bg:#e9eff3; --ink:#1e2a33; --off:#7a8a96; --card:#f6f9fb; }
-  [data-theme="backlit"] { --bg:#2e4a3d; --ink:#dfffe0; --off:#7fafa5; --card:#385a4a; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; transition: background .25s, color .25s; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 20px 32px; }
-  .top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:2px solid var(--off); }
-  .nav a { color:var(--ink); text-decoration:none; font-weight:700; margin-right:16px; }
+  /* The colours of four of the game's themes. */
+  :root, [data-theme="mint"] { --f1:#8fc7b3; --f2:#4a8673; --f3:#27604f; --side:#123a2e; --bg:#d5f2e3; --top:#bfe9d4; --ink:#0f5e4a; --text:#1d4c3d; --line:#2f9e80; --card:#f2fbf6; --accent:#0f5e4a; --on:#e3f6ec; --lip:#0a4636; --dot:#a6d8c2; }
+  [data-theme="sakura"] { --f1:#f08bb0; --f2:#c0447a; --f3:#96285a; --side:#56102f; --bg:#fce4ec; --top:#f8cbd9; --ink:#5c1f35; --text:#5c2b3f; --line:#b84a6b; --card:#fff6f9; --accent:#a8325a; --on:#ffffff; --lip:#76213f; --dot:#e8a9bc; }
+  [data-theme="neon"] { --f1:#c8fff5; --f2:#45f0d4; --f3:#1fb89e; --side:#0b5f52; --bg:#0c0f1d; --top:#1b2147; --ink:#eef1ff; --text:#c9cfee; --line:#2fc9ac; --card:#1c223d; --accent:#35f2d0; --on:#06231d; --lip:#178270; --dot:#333c66; }
+  [data-theme="lava"] { --f1:#ffd0a3; --f2:#ff7a2b; --f3:#d9480f; --side:#6e2405; --bg:#120805; --top:#2a130a; --ink:#ffb27d; --text:#f1cdb4; --line:#c2410c; --card:#2e160b; --accent:#ff6b1a; --on:#190a04; --lip:#8f3308; --dot:#4a2412; }
+
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+         background:var(--bg) linear-gradient(180deg,var(--top) 0,var(--bg) 640px) no-repeat; }
+  a { color:var(--ink); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px 40px; }
+
+  .top { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:2px solid var(--line); }
+  .nav a { text-decoration:none; font-weight:700; margin-right:18px; }
   .nav a:hover { text-decoration:underline; }
-  .modes { display:flex; gap:8px; }
-  .mode { display:flex; align-items:center; gap:7px; background:transparent; color:var(--ink); border:2px solid var(--off); border-radius:999px; padding:5px 12px 5px 6px; font:inherit; font-size:.85em; cursor:pointer; }
-  .mode[aria-pressed="true"] { border-color:var(--ink); font-weight:700; }
-  .sw { width:22px; height:16px; border-radius:4px; border:1px solid rgba(0,0,0,.35); display:inline-block; position:relative; }
-  .sw::after { content:""; position:absolute; left:3px; top:5px; width:10px; height:5px; background:var(--c2); }
-  h1 { font-size: 2.4em; margin: 28px 0 0; letter-spacing: 1px; }
-  .tag { margin: 4px 0 24px; font-size: 1.1em; }
-  .btn { display:inline-block; background:var(--ink); color:var(--bg); padding:14px 26px; border-radius:10px; text-decoration:none; font-weight:700; }
-  .btn:hover { opacity:.9; }
-  .btn.alt { background:transparent; color:var(--ink); border:2px solid var(--ink); }
-  h2 { margin-top: 2em; font-size: 1.3em; }
-  h3 { font-size: 1.1em; margin-top: 1.5em; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap:12px; margin-top:12px; }
-  .card { background:var(--card); border:2px solid var(--off); border-radius:10px; padding:14px 16px; }
-  .card b { display:block; margin-bottom:4px; }
-  a { color: var(--ink); }
-  .cta { margin: 8px 0 4px; display:flex; flex-wrap:wrap; gap:10px; }
-  #privacy { margin-top: 3em; padding-top: 1.2em; border-top: 2px solid var(--off); scroll-margin-top: 12px; }
-  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:16px; margin-top:14px; }
-  .shot { text-align:center; font-size:.85em; }
-  .demo { display:block; width:100%; max-width:300px; height:auto; margin:14px auto 0; border-radius:18px; border:2px solid var(--off); background:#111; }
-  .shot { margin:0; }
-  .shot img { width:100%; max-width:230px; height:auto; display:block; margin:0 auto 6px; border-radius:18px; border:2px solid var(--off); background:#111; }
-  .policy { background:var(--card); border:2px solid var(--off); border-radius:12px; padding:6px 22px 18px; margin-top:12px; }
-  .policy h3:first-of-type { margin-top: 1em; }
-  footer { margin-top: 2.5em; padding-top: 1em; border-top: 2px solid var(--off); font-size: .85em; }
+  .modes { display:flex; flex-wrap:wrap; gap:10px; }
+  .mode { display:flex; align-items:center; gap:7px; background:var(--card); color:var(--ink); border:1.6px solid var(--line); border-radius:999px; padding:9px 18px 9px 11px; font:inherit; font-size:.95em; cursor:pointer; }
+  .mode[aria-pressed="true"] { font-weight:800; box-shadow:0 3px 0 var(--line); }
+  .sw { width:22px; height:16px; border-radius:5px; border:1px solid rgba(0,0,0,.25); position:relative; display:inline-block; }
+  .sw::after { content:""; position:absolute; left:4px; top:5px; width:12px; height:5px; border-radius:2px; background:var(--c2); }
+
+  .hero { display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center; padding:34px 0 10px; }
+  .hero img.icon { width:160px; height:160px; border-radius:37px; display:block; box-shadow:0 8px 0 var(--dot),0 22px 34px rgba(0,0,0,.24);
+                    animation:float 4.5s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-9px) rotate(-2deg); } }
+  @media (prefers-reduced-motion:reduce) { .hero img.icon { animation:none; transform:rotate(-4deg); } }
+  h1 { margin:30px 0 0; line-height:1; }
+  h1 .big { display:block; white-space:nowrap; font-family:"Segoe UI Black","Segoe UI",Roboto,"Arial Black",sans-serif; font-weight:900;
+            font-size:clamp(2.9rem,12.4vw,5.1rem); letter-spacing:.5px; padding-bottom:4px;
+            background:linear-gradient(180deg,var(--f1) 8%,var(--f2) 40%,var(--f2) 62%,var(--f3) 92%);
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+            filter:drop-shadow(0 1px 0 var(--side)) drop-shadow(0 1px 0 var(--side)) drop-shadow(0 1px 0 var(--side))
+                   drop-shadow(0 1px 0 var(--side)) drop-shadow(0 1px 0 var(--side)) drop-shadow(0 2px 0 var(--side))
+                   drop-shadow(0 9px 8px rgba(0,0,0,.26)); }
+  h1 .sub { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:22px; }
+  h1 .sub span { font-size:1.05rem; font-weight:800; letter-spacing:.38em; color:var(--ink); }
+  h1 .sub b { font-size:.9rem; font-weight:900; letter-spacing:.1em; background:var(--accent); color:var(--on);
+              border-radius:999px; padding:7px 15px; box-shadow:0 4px 0 var(--lip); transform:rotate(-3deg); }
+  .tag { font-size:1.2rem; max-width:30ch; margin:16px 0 24px; }
+  .cta { display:flex; flex-wrap:wrap; gap:14px; }
+  .btn { display:inline-block; padding:14px 28px; border-radius:999px; font-weight:800; text-decoration:none; background:var(--accent); color:var(--on);
+         border:1.6px solid var(--line); box-shadow:0 6px 0 var(--lip),0 14px 22px rgba(0,0,0,.18); transition:transform .08s, box-shadow .08s; }
+  .btn.alt { background:var(--card); color:var(--ink); box-shadow:0 6px 0 var(--line),0 14px 22px rgba(0,0,0,.12); }
+  .btn:active { transform:translateY(4px); box-shadow:0 2px 0 var(--lip); }
+  .phone { justify-self:center; width:100%; max-width:270px; height:auto; border-radius:34px; border:9px solid #10231d; box-shadow:0 26px 44px rgba(0,0,0,.28); }
+
+  h2 { font-size:1.6rem; color:var(--ink); margin:56px 0 16px; letter-spacing:-.3px; scroll-margin-top:12px; }
+  video { display:block; width:100%; height:auto; border-radius:22px; border:2px solid var(--line); background:#000; box-shadow:0 18px 32px rgba(0,0,0,.2); }
+  .tall { display:none; max-width:340px; margin:0 auto; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1.6px solid var(--line); border-radius:22px; padding:18px 20px; box-shadow:0 5px 0 var(--line),0 14px 22px rgba(0,0,0,.08); }
+  .card b { display:block; color:var(--ink); font-size:1.08rem; margin-bottom:4px; }
+
+  .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .shots img { width:100%; height:auto; display:block; border-radius:18px; box-shadow:0 10px 20px rgba(0,0,0,.2); }
+
+  .policy { background:var(--card); border:1.6px solid var(--line); border-radius:22px; padding:6px 24px 20px; }
+  .policy h3 { color:var(--ink); font-size:1.08rem; margin:1.4em 0 .4em; }
+  footer { margin-top:48px; padding-top:16px; border-top:2px solid var(--line); font-size:.88em; }
+
+  @media (max-width:760px) {
+    .hero { grid-template-columns:1fr; text-align:center; gap:30px; padding-top:26px; }
+    .hero img.icon { margin:0 auto; } #themes, #themes + p { text-align:center; } .modes { justify-content:center; } h1 .sub { justify-content:center; }
+    .tag { margin-left:auto; margin-right:auto; }
+    .cta { justify-content:center; }
+    .wide { display:none; }
+    .tall { display:block; }
+    .shots { grid-template-columns:repeat(2,1fr); gap:10px; }
+  }
+  @media (max-width:430px) {
+    .modes { gap:6px; }
+    .mode { font-size:.8em; padding:4px 9px 4px 6px; gap:5px; }
+    .sw { width:18px; height:14px; }
+    .sw::after { left:3px; top:4px; width:10px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <nav class="nav"><a href="#game">Game</a><a href="#privacy">Privacy policy</a></nav>
-    <div class="modes" role="group" aria-label="Colour mode">
-      <button class="mode" data-t="green" aria-pressed="true"><span class="sw" style="background:#c7d6b0;--c2:#26331e"></span>Classic</button>
-      <button class="mode" data-t="white" aria-pressed="false"><span class="sw" style="background:#e9eff3;--c2:#1e2a33"></span>White</button>
-      <button class="mode" data-t="backlit" aria-pressed="false"><span class="sw" style="background:#2e4a3d;--c2:#dfffe0"></span>Backlit</button>
-    </div>
+    <nav class="nav"><a href="#game">Game</a><a href="#screens">Screens</a><a href="#privacy">Privacy policy</a></nav>
   </div>
 
   <main id="game">
-    <h1>THE SNAKE</h1>
-    <p class="tag">Retro-style Snake for Android</p>
-
-    <div class="cta">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.snakertro.app">Get it on Google Play</a>
-      <a class="btn alt" href="#privacy">Privacy policy</a>
+    <div class="hero">
+      <div>
+        <img class="icon" src="images/icon-384.png" alt="The Snake app icon" width="160" height="160">
+        <h1><span class="big">THE SNAKE</span><span class="sub"><span>CLASSIC ARCADE</span><b>NOW IN 3D</b></span></h1>
+        <p class="tag">The snake game you remember, reborn in 3D. Eat, grow, and don't hit the walls or yourself.</p>
+        <div class="cta">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.snakertro.app">Get it on Google Play</a>
+          <a class="btn alt" href="#watch">Watch the trailer</a>
+        </div>
+      </div>
+      <img class="phone" src="images/start.webp" alt="The game's start screen in the Mint theme" width="540" height="1104">
     </div>
 
-    <h2>Watch it play</h2>
-    <video class="demo" controls playsinline preload="none" poster="images/gameplay-poster.jpg" width="720" height="1468">
-      <source src="videos/the-snake-gameplay.mp4" type="video/mp4">
-      <a href="videos/the-snake-gameplay.mp4">Download the gameplay video</a>
+    <h2 id="watch">Watch it play</h2>
+    <video class="wide" controls playsinline preload="none" poster="images/trailer-wide.jpg" width="1280" height="720">
+      <source src="videos/the-snake-trailer.mp4" type="video/mp4">
+      <a href="videos/the-snake-trailer.mp4">Download the trailer</a>
+    </video>
+    <video class="tall" controls playsinline preload="none" poster="images/trailer-tall.jpg" width="720" height="1280">
+      <source src="videos/the-snake-trailer-tall.mp4" type="video/mp4">
+      <a href="videos/the-snake-trailer-tall.mp4">Download the trailer</a>
     </video>
 
-    <h2>About the game</h2>
-    <p>The Snake keeps the simple rule you know: eat, grow, and don't hit the
-    blocks or yourself. Then it adds new ways to play.</p>
-
-    <h2>Features</h2>
-    <div class="grid">
-      <div class="card"><b>Classic</b>Easy, Medium and Fast, with or without pop-up blocks.</div>
-      <div class="card"><b>30 challenge levels</b>Walls, pop-up blocks and time limits. The first asks for 75 fruit.</div>
-      <div class="card"><b>Daily challenge</b>A new level every day. Build up your streak.</div>
-      <div class="card"><b>Skins and themes</b>8 snake skins and 6 colour themes. Some are free; unlock others with gems or videos.</div>
-      <div class="card"><b>Bonus food</b>Special food opens a passage through the side walls.</div>
-      <div class="card"><b>Your controls</b>Swipe, or use a thumb stick. Vibration feedback included.</div>
-      <div class="card"><b>Sound and seasons</b>Sound effects, holiday music and weather that changes with the time of year. Sound can be switched off.</div>
-      <div class="card"><b>Pick up and play</b>No account, no sign-up. Pause and resume any time.</div>
-      <div class="card"><b>Free to play</b>Ads support the game. Gems are earned by playing and are never sold.</div>
+    <h2 id="themes">Pick a theme</h2>
+    <p>Tap to see this page in four of the game's 19 colour themes.</p>
+    <div class="modes" role="group" aria-label="Colour theme">
+      <button class="mode" data-t="mint" aria-pressed="true"><span class="sw" style="background:#d5f2e3;--c2:#0f5e4a"></span>Mint</button>
+      <button class="mode" data-t="sakura" aria-pressed="false"><span class="sw" style="background:#fce4ec;--c2:#a8325a"></span>Sakura</button>
+      <button class="mode" data-t="neon" aria-pressed="false"><span class="sw" style="background:#151a30;--c2:#35f2d0"></span>Neon</button>
+      <button class="mode" data-t="lava" aria-pressed="false"><span class="sw" style="background:#1c0d07;--c2:#ff6b1a"></span>Lava</button>
     </div>
 
-    <h2>Game screens</h2>
+    <h2>What's in the game</h2>
+    <div class="grid">
+      <div class="card"><b>Three ways to play</b>Classic, Obstacles or Infinity, each on Easy, Medium or Fast, with its own best score.</div>
+      <div class="card"><b>75 levels</b>Walls, pop-up blocks and time limits, getting harder as you go. 5 free tries a day; watch a video for more.</div>
+      <div class="card"><b>Daily Challenge</b>A new board every day, some with wrap-around walls, fog or mirrored swipes. 3 free tries a day. Build up your streak.</div>
+      <div class="card"><b>Surprises</b>Food rain, golden fruit, speed surges, a hammer that breaks through walls, and fireworks every 250 points.</div>
+      <div class="card"><b>19 colour themes</b>Mint, Classic green and Classic white are free. Try the others, or keep them, by watching videos.</div>
+      <div class="card"><b>Soft 3D look</b>Chunky blocks, smooth gliding turns, a flicking tongue and weather that follows the season.</div>
+      <div class="card"><b>Your controls</b>Swipe anywhere, or use a thumb stick. Sound and vibration can each be switched off.</div>
+      <div class="card"><b>Pick up and play</b>No account and no sign-up. Pause and resume any time, and share your best score.</div>
+      <div class="card"><b>Free to play</b>Ads support the game. There is nothing to buy. Needs Android 10 or newer.</div>
+    </div>
+
+    <h2 id="screens">Game screens</h2>
     <div class="shots">
-      <figure class="shot"><img src="images/neon.webp" alt="A long snake in a neon look next to a group of blocks" loading="lazy" width="540" height="960"><figcaption>Eat and grow</figcaption></figure>
-      <figure class="shot"><img src="images/blocks.webp" alt="A long orange snake steering around pop-up blocks" loading="lazy" width="540" height="960"><figcaption>Pop-up blocks</figcaption></figure>
-      <figure class="shot"><img src="images/level.webp" alt="A Challenge level with walls and blocks" loading="lazy" width="540" height="960"><figcaption>Challenge levels</figcaption></figure>
-      <figure class="shot"><img src="images/skins.webp" alt="The list of snake skins" loading="lazy" width="540" height="960"><figcaption>Snake skins</figcaption></figure>
+      <img src="images/shot-1.webp" alt="The snake you love, now in 3D" loading="lazy" width="540" height="960">
+      <img src="images/shot-2.webp" alt="19 colour themes" loading="lazy" width="540" height="960">
+      <img src="images/shot-3.webp" alt="Food rain: apples everywhere" loading="lazy" width="540" height="960">
+      <img src="images/shot-4.webp" alt="Smash through walls and dodge blocks" loading="lazy" width="540" height="960">
+      <img src="images/shot-5.webp" alt="Fireworks every 250 points" loading="lazy" width="540" height="960">
+      <img src="images/shot-6.webp" alt="A very long snake: how long can you get?" loading="lazy" width="540" height="960">
+      <img src="images/shot-7.webp" alt="Three ways to play: Classic, Obstacles and Infinity" loading="lazy" width="540" height="960">
+      <img src="images/shot-8.webp" alt="75 levels and a daily challenge" loading="lazy" width="540" height="960">
     </div>
   </main>
 
   <section id="privacy">
     <h2>Privacy policy</h2>
-    <p><em>Last updated: December 2026 (app version 2.4)</em></p>
+    <p><em>Last updated: December 2026 (app version 2.5)</em></p>
     <div class="policy">
 <p>The Snake is a free, single-player game. This policy explains what data
 is (and isn't) collected when you install and play it.</p>
 
 <h3>Data we store ourselves</h3>
 <p>An anonymous, locally-generated device ID, your best scores per
-difficulty, your settings, Challenge and daily challenge progress, gems and
-snake skins, and (if you pause) a snapshot of your in-progress run. The app
-keeps these in its private on-device storage. We never receive them, and
-The Snake has no server of its own. If Android backup is on, your phone may
-include app data in your own Google backup.</p>
+difficulty, your settings, level and daily progress, the themes
+you have kept, the free tries used today, and (if you pause) a snapshot of your
+in-progress run. The app keeps these in its private on-device storage. We never
+receive them, and The Snake has no server of its own. If Android backup is on,
+your phone may include app data in your own Google backup.</p>
+
+<h3>Leaderboards (Google Play Games)</h3>
+<p>Leaderboards are optional and run by Google Play Games Services. If you are
+signed in to Play Games, the app sends your best score for each kind of game,
+the number of levels you have cleared and your longest daily streak.
+Google shows them with your Play Games name and picture, as your Play Games
+privacy settings allow. Google's Play Games software also handles your gamer
+name and picture and collects analytics and diagnostic data, as described in
+<a href="https://developer.android.com/games/pgs/data-collection">Google's Play Games data disclosure</a>.
+You can play without signing in. You can delete Play Games data through your
+<a href="https://play.google.com/games/profile">Play Games profile</a> or your Google Account.</p>
+
+<h3>Date and time</h3>
+<p>The app asks Google Play services for the current time, so that changing your
+phone's date does not reset the daily tries or your streak.</p>
 
 <h3>Ads (Google AdMob)</h3>
-<p>The Snake shows ads served by Google AdMob: banner ads on the menu,
-pause and result screens, an occasional full-screen ad after a run, and
-optional videos you choose to watch to revive or to use a snake skin or theme.</p>
+<p>The Snake shows ads served by Google AdMob: banner ads on the
+pause, revive, result and level list screens, an occasional full-screen ad after a run
+or when you come back to the app, and optional videos you choose to watch to
+revive, get another try, skip a level, keep a streak, or use a theme or a
+bigger board.</p>
 <p>Google's ad SDK can collect an advertising identifier and other technical
 data (device information, coarse location inferred from IP, ad interaction
 data) to serve and measure ads, as described in
@@ -128,7 +208,7 @@ ones.</p>
 <h3>Usage statistics (Google Analytics for Firebase)</h3>
 <p>To improve the game, the app can record anonymous events: the kind of run
 started or finished, its level, speed, score and result, whether an offered
-video was watched, which skin or theme was unlocked, and that the tutorial was
+video was watched, which theme was unlocked, and that the tutorial was
 finished. Google also records technical data such as a random app instance
 ID, device model, Android and app version, approximate location (country or
 region), app opens and sessions, and ad views and taps. Collection of the
@@ -182,14 +262,16 @@ Store listing.</p>
 <script>
 (function () {
   var root = document.documentElement, btns = document.querySelectorAll('.mode');
+  var meta = document.querySelector('meta[name="theme-color"]');
   function set(t) {
     root.setAttribute('data-theme', t);
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'); });
+    meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--top').trim());
     try { localStorage.setItem('snakertro-theme', t); } catch (e) {}
   }
   var saved = null;
   try { saved = localStorage.getItem('snakertro-theme'); } catch (e) {}
-  set(saved || 'green');
+  set(['mint', 'sakura', 'neon', 'lava'].indexOf(saved) >= 0 ? saved : 'mint');
   btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.t); }); });
 })();
 </script>
